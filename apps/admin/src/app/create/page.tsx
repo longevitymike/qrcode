@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { useRouter } from "next/navigation";
@@ -34,15 +34,20 @@ import {
   Sparkles,
   Loader2,
   Upload,
-  Image
+  Image,
+  Maximize2,
+  Download
 } from "lucide-react";
 import { toast } from "sonner";
+import { QRCodeModal } from "@/components/qr-code-modal";
 
 export default function CreateQRPage() {
   const router = useRouter();
   const createQrCode = useMutation(api.qrCodes.create);
   
   const [isLoading, setIsLoading] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [createdQR, setCreatedQR] = useState<{slug: string; targetUrl: string; productName?: string} | null>(null);
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string>("");
   const [useDefaultLogo, setUseDefaultLogo] = useState(false);
@@ -129,8 +134,14 @@ export default function CreateQRPage() {
           : undefined,
       });
       
+      // Show the modal with the created QR code
+      setCreatedQR({
+        slug: formData.slug,
+        targetUrl: formData.targetUrl,
+        productName: formData.productName
+      });
+      setShowModal(true);
       toast.success("QR Code created successfully!");
-      router.push("/dashboard");
     } catch (error) {
       console.error("Failed to create QR code:", error);
       toast.error("Failed to create QR code. Please try again.");
@@ -491,8 +502,93 @@ export default function CreateQRPage() {
               </Button>
             </div>
           </div>
+
+          {/* Live QR Preview - Right Side */}
+          {formData.slug && (
+            <div className="space-y-4">
+              <Card className="border-cyan-500/20 bg-black/40 backdrop-blur-xl">
+                <CardHeader>
+                  <CardTitle className="text-xl text-white flex items-center justify-between">
+                    <span className="flex items-center gap-2">
+                      <QrCode className="h-5 w-5 text-cyan-400" />
+                      QR Preview
+                    </span>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        if (formData.slug && formData.targetUrl) {
+                          setCreatedQR({
+                            slug: formData.slug,
+                            targetUrl: formData.targetUrl,
+                            productName: formData.productName
+                          });
+                          setShowModal(true);
+                        }
+                      }}
+                      className="text-cyan-400 hover:text-cyan-300"
+                    >
+                      <Maximize2 className="h-4 w-4" />
+                    </Button>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="bg-white p-4 rounded-lg">
+                    <QRCodePreview slug={formData.slug} />
+                  </div>
+                  <p className="text-xs text-cyan-400/60 mt-2 text-center">
+                    {window.location.origin}/qr/{formData.slug}
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          )}
         </form>
       </div>
+
+      {/* QR Code Modal */}
+      {createdQR && (
+        <QRCodeModal
+          isOpen={showModal}
+          onClose={() => {
+            setShowModal(false);
+            // Optionally redirect to dashboard after closing
+            if (createdQR) {
+              router.push("/dashboard");
+            }
+          }}
+          slug={createdQR.slug}
+          targetUrl={createdQR.targetUrl}
+          productName={createdQR.productName}
+          logoUrl={logoPreview}
+        />
+      )}
     </div>
   );
+}
+
+// QR Code Preview Component
+function QRCodePreview({ slug }: { slug: string }) {
+  const [qrCode, setQrCode] = useState<string>("");
+  
+  useEffect(() => {
+    if (slug) {
+      import("qrcode").then((QRCode) => {
+        const url = `${window.location.origin}/qr/${slug}`;
+        QRCode.default.toDataURL(url, {
+          width: 256,
+          margin: 2,
+          color: {
+            dark: '#000000',
+            light: '#FFFFFF',
+          }
+        }).then(setQrCode);
+      });
+    }
+  }, [slug]);
+
+  if (!qrCode) return <div className="h-64 flex items-center justify-center text-gray-400">Enter a slug to preview</div>;
+  
+  return <img src={qrCode} alt="QR Code Preview" className="w-full" />;
 }
