@@ -31,7 +31,7 @@ In Cloudflare Pages settings, add these environment variables:
 
 ```
 NEXT_PUBLIC_CONVEX_URL=https://doting-sandpiper-125.convex.cloud
-NODE_VERSION=18
+NODE_VERSION=22
 ```
 
 ### 4. **Build Configuration File**
