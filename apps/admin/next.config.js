@@ -2,6 +2,11 @@ const path = require('path');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Enable static export for Cloudflare Pages
+  output: process.env.CLOUDFLARE_BUILD === 'true' ? 'export' : 'standalone',
+  images: {
+    unoptimized: process.env.CLOUDFLARE_BUILD === 'true',
+  },
   transpilePackages: ['@yp/shared', '@yp/db', '@yp/qrgen'],
   reactStrictMode: true,
   env: {

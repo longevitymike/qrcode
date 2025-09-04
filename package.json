@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
+    "build:admin": "cd apps/admin && CLOUDFLARE_BUILD=true pnpm build",
+    "build:cloudflare": "CLOUDFLARE_BUILD=true turbo build --filter=@yp/admin",
     "test": "turbo test",
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{js,ts,tsx,md}\"",
