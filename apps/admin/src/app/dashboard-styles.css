@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-size: 16px;
+    /* YP QR Dark Theme Tokens */
+    --yp-bg: #0B0B0F;
+    --yp-surface: #111317;
+    --yp-text-primary: #E6F7F7;
+    --yp-text-secondary: #9CCFD0;
+    --yp-accent: #00F6E0;
+    --yp-border: #1B1F27;
+    
+    /* System tokens mapped */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+    
+    /* Chart colors */
+    --chart-1: 173 100% 47%;
+    --chart-2: 262 52% 56%;
+    --chart-3: 190 95% 42%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 0 84% 60%;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222.2 84% 4.9%;
+    --sidebar-primary: 222.2 47.4% 11.2%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 222.2 84% 4.9%;
+  }
+
+  .dark {
+    /* Dark theme with YP colors */
+    --background: 222.2 84% 4.9%;
+    --foreground: 177 100% 95%;
+    --card: 220 13% 7%;
+    --card-foreground: 177 100% 95%;
+    --popover: 220 13% 7%;
+    --popover-foreground: 177 100% 95%;
+    --primary: 173 100% 47%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 220 13% 10%;
+    --secondary-foreground: 180 54% 69%;
+    --muted: 220 13% 10%;
+    --muted-foreground: 180 54% 69%;
+    --accent: 173 100% 47%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 13%;
+    --input: 220 13% 10%;
+    --ring: 173 100% 47%;
+    
+    /* Sidebar dark */
+    --sidebar-background: 220 13% 7%;
+    --sidebar-foreground: 177 100% 95%;
+    --sidebar-primary: 173 100% 47%;
+    --sidebar-primary-foreground: 222.2 84% 4.9%;
+    --sidebar-accent: 220 13% 13%;
+    --sidebar-accent-foreground: 177 100% 95%;
+    --sidebar-border: 220 13% 13%;
+    --sidebar-ring: 173 100% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Custom YP styles */
+  .yp-bg {
+    background-color: var(--yp-bg);
+  }
+  
+  .yp-surface {
+    background-color: var(--yp-surface);
+  }
+  
+  .yp-text-primary {
+    color: var(--yp-text-primary);
+  }
+  
+  .yp-text-secondary {
+    color: var(--yp-text-secondary);
+  }
+  
+  .yp-accent {
+    color: var(--yp-accent);
+  }
+  
+  .yp-border {
+    border-color: var(--yp-border);
+  }
+}
